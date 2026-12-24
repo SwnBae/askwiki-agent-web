@@ -11,17 +11,19 @@
 | 작업 지시서(API·표시 규칙·완료 기준) | 사용자가 준 지시서(요약은 아래 룰북). 저장소에는 아직 없음 |
 | 개발 규약·확정 결정 | `.claude/skills/conventions/SKILL.md` |
 | 디자인 기준 | `DESIGN.md` · `.claude/design-tokens.md` |
+| 화면 후보 | `src/components/ask/AskLayouts.stories.tsx` (`npm run storybook`) |
 | 목 응답(상황 고르기) | `src/mocks/handlers/chat.ts` (질문에 `여러출처`·`없는내용`·`짝없음`·`연결오류`·`검색오류` 등) |
 
 ## 지금 한 줄
 
-askwiki-client 에서 공통 뼈대만 옮겨 왔다(로그인·위키 화면 제외, 인증 없음). 데이터 계층 완료: `types/chat.ts`·`api/chatApi.ts`·오류 문구·MSW 목·`useAskQuestion`(재시도 없음)·dev 프록시(`/api/chat`→8081). typecheck 0 오류 · 테스트 통과 · build 통과.
-화면(배치·진입 위치)은 정해지지 않았다. 사용자 결정: **Storybook 에서 후보 여러 개를 보고 고른다.** 로그인하지 않은 사용자에게 보일지는 이 앱에 로그인이 없으므로 해당 없음(출처 글은 위키에서 로그인해야 열린다).
+askwiki-client 에서 공통 뼈대만 옮겨 왔다(로그인·위키 화면 제외, 인증 없음). 데이터 계층 완료(타입·`chatApi`·오류 문구·MSW 목·`useAskQuestion`·dev 프록시 `/api/chat`→8081). 인용 번호 변환 `lib/citations.ts` 완료. 화면 조각 완료: `components/ask/`(`AskForm`·`PendingNotice`·`AnswerView`·`SourceList`, props 로만 동작·서버 무관).
+화면 배치는 미정이다. 사용자 결정: **Storybook 후보를 보고 고른다.** 후보 A(한 화면)·B(대화 기록형)·C(좌우 분할)를 `components/ask/AskLayouts.stories.tsx` 에 올렸다(상태: 처음·기다림·답변·출처 없음·오류). 고르기 전에는 `routes/` 에 적용하지 않는다.
+typecheck 0 오류 · 테스트 통과 · build 통과.
 
 ## 다음 1수
 
-1. **인용 번호 변환 로직**(`lib/citations.ts`): `[2]`·`[1][2]`·`[1, 2]` 를 sources 와 연결, 없는 번호·코드 블록·인라인 코드 안은 그대로 — 왜 먼저: 화면 후보가 어떻든 같이 쓴다
-2. **Storybook 후보 만들기**: 질문 입력·기다림·답변+출처·출처 없음·오류 상태를 레이아웃 후보 2~3개로 — 사용자가 고른 뒤에만 `routes/` 에 적용
+1. **사용자가 후보(A/B/C)를 고르면** 그 배치로 `pages/AskPage.tsx`+`routes/index.tsx` 를 만들고 `useAskQuestion` 을 잇는다 — 왜 먼저: 데이터·조각은 끝났고 배치 결정만 남았다. B·C 는 기록 상태(zustand 가 아닌 컴포넌트 state)를 새로 설계해야 한다
+2. 선택 뒤 안 쓴 후보 스토리 정리, 화면 통합 테스트(보내기→기다림→답변, 오류 시 질문 유지, 중복 전송 막기)
 3. 서버 `/api/chat` 이 준비되면 목을 끄고 실제 확인. 배포 환경의 8081 라우팅은 미정
 
 ## 룰북

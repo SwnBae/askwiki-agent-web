@@ -11,19 +11,20 @@
 | 작업 지시서(API·표시 규칙·완료 기준) | 사용자가 준 지시서(요약은 아래 룰북). 저장소에는 아직 없음 |
 | 개발 규약·확정 결정 | `.claude/skills/conventions/SKILL.md` |
 | 디자인 기준 | `DESIGN.md` · `.claude/design-tokens.md` |
-| 화면 후보 | `src/components/ask/AskLayouts.stories.tsx` (`npm run storybook`) |
+| 화면 후보 | `src/components/ask/Conversation.stories.tsx` (`npm run storybook`) |
 | 목 응답(상황 고르기) | `src/mocks/handlers/chat.ts` (질문에 `여러출처`·`없는내용`·`짝없음`·`연결오류`·`검색오류` 등) |
 
 ## 지금 한 줄
 
-askwiki-client 에서 공통 뼈대만 옮겨 왔다(로그인·위키 화면 제외, 인증 없음). 데이터 계층 완료(타입·`chatApi`·오류 문구·MSW 목·`useAskQuestion`·dev 프록시 `/api/chat`→8081). 인용 번호 변환 `lib/citations.ts` 완료. 화면 조각 완료: `components/ask/`(`AskForm`·`PendingNotice`·`AnswerView`·`SourceList`, props 로만 동작·서버 무관).
-화면 배치는 미정이다. 사용자 결정: **Storybook 후보를 보고 고른다.** 후보 A(한 화면)·B(대화 기록형)·C(좌우 분할)를 `components/ask/AskLayouts.stories.tsx` 에 올렸다(상태: 처음·기다림·답변·출처 없음·오류). 고르기 전에는 `routes/` 에 적용하지 않는다.
-typecheck 0 오류 · 테스트 통과 · build 통과.
+공통 뼈대·데이터 계층(타입·`chatApi`·오류 문구·MSW 목·`useAskQuestion`·dev 프록시)·`lib/citations.ts` 완료. 인증 없음.
+화면 배치는 **B(대화 기록형)로 확정**(사용자). 사용자 요청: 사용자/에이전트를 **아이콘 + 말풍선**으로 구분. 기록은 새로고침하면 사라지는 컴포넌트 state(제안 — 사용자 확인 대기).
+`components/ask/` 완료: `ChatBubble`(사용자=오른쪽·`surface-raised`, 에이전트=왼쪽·`surface`+`line`)·`RoleIcon`·`Conversation`(안내 말풍선+턴 목록)·`AskForm`·`PendingNotice`·`AnswerView`·`SourceList`. 스토리 `화면/질문하기(대화 기록형)`.
+**말풍선 모양은 사용자 합의 대기 중이라 `routes/` 에 아직 적용하지 않았다.** typecheck 0 오류 · 테스트 통과 · build 통과.
 
 ## 다음 1수
 
-1. **사용자가 후보(A/B/C)를 고르면** 그 배치로 `pages/AskPage.tsx`+`routes/index.tsx` 를 만들고 `useAskQuestion` 을 잇는다 — 왜 먼저: 데이터·조각은 끝났고 배치 결정만 남았다. B·C 는 기록 상태(zustand 가 아닌 컴포넌트 state)를 새로 설계해야 한다
-2. 선택 뒤 안 쓴 후보 스토리 정리, 화면 통합 테스트(보내기→기다림→답변, 오류 시 질문 유지, 중복 전송 막기)
+1. **말풍선 모양 합의 뒤** `pages/AskPage.tsx`+`routes/index.tsx`: 턴 state + `useAskQuestion` 연결. 보낼 때 마지막이 오류 턴이면 그 턴을 지우고 새로 추가(다시 시도), 성공해야 입력창을 비운다, 빈 질문은 보내지 않고 `AGENT-1001` 문구 — 왜 먼저: 데이터·조각이 끝났고 합의만 남았다
+2. 통합 테스트(보내기→기다림→답변, 오류 시 질문 유지, 기다리는 중 중복 전송 막기, 출처 없음)와 하단 고정 입력창이 마지막 답변을 가리지 않는지 확인
 3. 서버 `/api/chat` 이 준비되면 목을 끄고 실제 확인. 배포 환경의 8081 라우팅은 미정
 
 ## 룰북

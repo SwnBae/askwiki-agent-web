@@ -1,0 +1,41 @@
+@import 'highlight.js/styles/github-dark.css';
+
+@import './prose.css';
+
+/* 코드 블록(보기 전용: highlight.js) */
+.md-body pre {
+  padding: 20px;
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-surface-raised);
+  font-size: 14px;
+  line-height: 1.6;
+}
+/* github-dark 테마의 코드 블록 배경·글자색·패딩을 토큰으로 덮어쓴다(토큰 색은 그대로 둔다) */
+.md-body pre code.hljs,
+.md-body pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: var(--color-fg-soft);
+  overflow-x: visible;
+}
+/* 목차 — 목업 .toc: 왼쪽 2px 선, hover 시 accent 선 */
+.md-toc {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding-left: 12px;
+  border-left: 2px solid var(--color-line);
+  font-size: 14px;
+  color: var(--color-fg-muted);
+  text-decoration: none;
+}
+.md-toc-sub {
+  padding-left: 24px;
+}
+.md-toc:hover {
+  color: var(--color-fg);
+  border-left-color: var(--color-accent);
+}

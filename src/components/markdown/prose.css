@@ -1,0 +1,121 @@
+/* 본문 공용 스타일 — 상세·미리보기(.md-body)와 글쓰기 에디터(.mdx-content)가 같이 쓴다.
+   Velog 본문의 글자 크기·간격 느낌을 참고한 값이다(velog.io 에 접속할 수 없어 기억에 의존한 근사값 — 실물과 비교해 아래 변수만 조정한다).
+   색은 앱 토큰만 쓴다. */
+:is(.md-body, .mdx-content) {
+  --prose-size: 18px;
+  --prose-leading: 1.7;
+  --prose-gap: 24px; /* 블록 사이 */
+  --prose-h1: 40px;
+  --prose-h2: 28px;
+  --prose-h3: 21px;
+  --prose-h4: 18px;
+  --prose-h-weight: 800;
+  font-size: var(--prose-size);
+  line-height: var(--prose-leading);
+  letter-spacing: -0.004em;
+  color: var(--color-fg);
+  overflow-wrap: anywhere;
+}
+:is(.md-body, .mdx-content) > * {
+  margin: 0;
+}
+:is(.md-body, .mdx-content) > * + * {
+  margin-top: var(--prose-gap);
+}
+:is(.md-body, .mdx-content) h1,
+:is(.md-body, .mdx-content) h2,
+:is(.md-body, .mdx-content) h3,
+:is(.md-body, .mdx-content) h4 {
+  scroll-margin-top: 16px;
+  line-height: 1.5;
+  font-weight: var(--prose-h-weight);
+}
+:is(.md-body, .mdx-content) h1 {
+  margin-top: 64px;
+  font-size: var(--prose-h1);
+}
+:is(.md-body, .mdx-content) h2 {
+  margin-top: 48px;
+  font-size: var(--prose-h2);
+}
+:is(.md-body, .mdx-content) h3 {
+  margin-top: 32px;
+  font-size: var(--prose-h3);
+}
+:is(.md-body, .mdx-content) h4 {
+  margin-top: 24px;
+  font-size: var(--prose-h4);
+}
+:is(.md-body, .mdx-content) > :first-child {
+  margin-top: 0;
+}
+:is(.md-body, .mdx-content) ul,
+:is(.md-body, .mdx-content) ol {
+  padding-left: 32px;
+}
+:is(.md-body, .mdx-content) ul {
+  list-style: disc;
+}
+:is(.md-body, .mdx-content) ol {
+  list-style: decimal;
+}
+:is(.md-body, .mdx-content) li {
+  margin-top: 8px;
+}
+:is(.md-body, .mdx-content) li > ul,
+:is(.md-body, .mdx-content) li > ol {
+  margin-top: 8px;
+}
+:is(.md-body, .mdx-content) a {
+  color: var(--color-brand-fg);
+  text-decoration: none;
+}
+:is(.md-body, .mdx-content) a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(.md-body, .mdx-content) blockquote {
+  padding: 16px 16px 16px 28px;
+  border-left: 4px solid var(--color-accent-line);
+  background: var(--color-surface);
+  color: var(--color-fg-soft);
+}
+:is(.md-body, .mdx-content) blockquote > * + * {
+  margin-top: 12px;
+}
+:is(.md-body, .mdx-content) hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+:is(.md-body, .mdx-content) img {
+  max-width: 100%;
+}
+:is(.md-body, .mdx-content) :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-surface-hover);
+  font-size: 0.875em;
+}
+
+.md-table-wrap {
+  overflow-x: auto;
+}
+:is(.md-body, .mdx-content) table {
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.6;
+}
+:is(.md-body, .mdx-content) th,
+:is(.md-body, .mdx-content) td {
+  padding: 8px 14px;
+  border: 1px solid var(--color-line);
+  text-align: left;
+}
+:is(.md-body, .mdx-content) th {
+  background: var(--color-surface);
+  font-weight: 700;
+}
+

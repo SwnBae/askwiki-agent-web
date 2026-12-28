@@ -1,8 +1,6 @@
-@import 'highlight.js/styles/github-dark.css';
-
 @import './prose.css';
 
-/* 코드 블록(보기 전용: highlight.js) */
+/* 코드 블록: 평소엔 Pierre(CodeBlock)가 그리고, 받는 동안의 대체 pre 만 이 스타일을 쓴다 */
 .md-body pre {
   padding: 20px;
   overflow-x: auto;
@@ -12,8 +10,7 @@
   font-size: 14px;
   line-height: 1.6;
 }
-/* github-dark 테마의 코드 블록 배경·글자색·패딩을 토큰으로 덮어쓴다(토큰 색은 그대로 둔다) */
-.md-body pre code.hljs,
+/* 코드 글자색·패딩 */
 .md-body pre code {
   display: block;
   padding: 0;

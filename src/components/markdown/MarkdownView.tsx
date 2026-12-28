@@ -1,6 +1,6 @@
-import type { ComponentProps } from 'react'
+import { Children, isValidElement, lazy, Suspense } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import Markdown from 'react-markdown'
-import rehypeHighlight from 'rehype-highlight'
 import rehypeSanitize from 'rehype-sanitize'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
@@ -32,6 +32,29 @@ function MdTable({ node: _node, children, ...rest }: ComponentProps<'table'> & {
   )
 }
 
+// Pierre(Shiki)는 무거우므로 코드 블록이 처음 나올 때만 받는다
+const CodeBlock = lazy(() => import('./CodeBlock').then((m) => ({ default: m.CodeBlock })))
+
+function textOf(node: ReactNode): string {
+  return Children.toArray(node)
+    .map((c) => (typeof c === 'string' || typeof c === 'number' ? String(c) : isValidElement(c) ? textOf((c.props as { children?: ReactNode }).children) : ''))
+    .join('')
+}
+
+/** ``` 코드 블록. 받는 동안·알 수 없는 구조일 때는 평범한 pre 로 보인다 */
+function MdPre({ node: _node, children, ...rest }: ComponentProps<'pre'> & { node?: unknown }) {
+  const child = Children.toArray(children)[0]
+  if (!isValidElement(child)) return <pre {...rest}>{children}</pre>
+  const { className, children: inner } = child.props as { className?: string; children?: ReactNode }
+  const code = textOf(inner)
+  const lang = /(?:^|\s)language-(\S+)/.exec(className ?? '')?.[1]
+  return (
+    <Suspense fallback={<pre {...rest}><code>{code}</code></pre>}>
+      <CodeBlock code={code} {...(lang ? { lang } : {})} />
+    </Suspense>
+  )
+}
+
 export type MarkdownViewProps = {
   source: string
   /** true 면 h2·h3 목차를 넓은 화면에서 옆에 sticky 로 보인다 */
@@ -49,9 +72,8 @@ export function MarkdownView({ source, showToc = false }: MarkdownViewProps) {
       rehypeSlug,
       [rehypeSanitize, markdownSchema],
       rehypeCollectHeadings(headings),
-      [rehypeHighlight, { detect: false }],
     ],
-    components: { a: MdLink, table: MdTable },
+    components: { a: MdLink, table: MdTable, pre: MdPre },
   })
 
   return (

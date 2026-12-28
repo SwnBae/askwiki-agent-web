@@ -1,7 +1,5 @@
 import { File } from '@pierre/diffs/react'
 
-export type PierreCodeVariant = 'plain' | 'header' | 'wrap'
-
 const EXT: Record<string, string> = { sql: 'sql', js: 'js', javascript: 'js', ts: 'ts', typescript: 'ts', tsx: 'tsx', jsx: 'jsx', json: 'json', bash: 'sh', sh: 'sh', shell: 'sh', python: 'py', py: 'py', java: 'java', css: 'css', html: 'html', yaml: 'yml', yml: 'yml', md: 'md', markdown: 'md' }
 
 /**
@@ -15,24 +13,17 @@ const UNSAFE_CSS = `
 `
 
 /**
- * [후보] 답변 속 코드 블록을 Pierre(`@pierre/diffs`) 로 그린다. Storybook 합의 전이라 MarkdownView 에는 연결하지 않았다.
- * - plain: 헤더·줄 번호 없음(가장 가볍다) · header: 언어 이름 헤더 + 줄 번호 · wrap: 줄 번호 없이 긴 줄을 줄바꿈
+ * 답변·위키 본문의 코드 블록(보기 전용). Pierre(`@pierre/diffs`)가 하이라이트한다 — 헤더·줄 번호 없이 긴 줄은 줄바꿈(P3).
+ * 언어는 코드 펜스의 `language-*` 에서 받고, 모르는 언어는 하이라이트 없이 그대로 보인다.
+ * `MarkdownView` 가 지연 로딩한다(처음 로딩에 Pierre 를 싣지 않는다).
  */
-export function PierreCodeBlock({ code, lang = 'text', variant = 'plain' }: { code: string; lang?: string; variant?: PierreCodeVariant }) {
+export function CodeBlock({ code, lang = 'text' }: { code: string; lang?: string }) {
   const ext = EXT[lang.toLowerCase()] ?? 'txt'
   return (
     <div className="my-4 overflow-hidden rounded-sm border border-line">
       <File
         file={{ name: `snippet.${ext}`, contents: code.replace(/\n$/, '') }}
-        options={{
-          theme: 'pierre-dark',
-          themeType: 'dark',
-          disableFileHeader: variant !== 'header',
-          disableLineNumbers: variant !== 'header',
-          overflow: variant === 'wrap' ? 'wrap' : 'scroll',
-          unsafeCSS: UNSAFE_CSS,
-        }}
-        {...(variant === 'header' ? { renderCustomHeader: () => <div className="border-b border-line bg-surface px-3 py-1.5 text-xs text-fg-muted">{lang}</div> } : {})}
+        options={{ theme: 'pierre-dark', themeType: 'dark', disableFileHeader: true, disableLineNumbers: true, overflow: 'wrap', unsafeCSS: UNSAFE_CSS }}
       />
     </div>
   )

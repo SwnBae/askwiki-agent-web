@@ -20,7 +20,7 @@
 동작: 보내기 전 `trim`·빈 질문은 안 보내고 안내 · 기다리는 중 버튼·입력 잠금(중복 전송 불가, 질문 유지) · 성공해야 입력 비움 · 오류면 말풍선+입력 아래 배너, 질문 유지, 「다시 시도」는 실패한 턴을 새 턴으로 교체 · 질문은 지난 대화와 함께 보내지 않는다.
 검증: typecheck 0 오류 · 테스트 112 통과 · build 통과 · 목 켠 실제 브라우저에서 흐름·`Authorization` 없음·하단 입력창이 마지막 답변을 가리지 않음 확인.
 남은 것은 서버 준비 뒤 실서버 확인뿐이다.
-후보(합의 대기): 답변 속 코드 블록을 Pierre(`@pierre/diffs`)로 렌더링 — `components/markdown/PierreCodeBlock.tsx`, 스토리 `후보/코드 블록(Pierre)`(현재 highlight.js 와 P1~P3 비교). `MarkdownView` 에는 아직 연결하지 않았다. 처음 로딩 약 77kB(gzip), 언어·테마는 지연 로딩(실측 아님·정적 import 분석). Shadow DOM 이라 색은 `unsafeCSS` 로 토큰을 넣는다.
+코드 블록: 사용자 선택 P3 로 `MarkdownView` 에 적용 완료 — Pierre(`@pierre/diffs`) `components/markdown/CodeBlock.tsx`(헤더·줄 번호 없음, 긴 줄 줄바꿈), 코드 블록이 처음 나올 때만 지연 로딩(`React.lazy`, 별도 조각 64kB gzip, 처음 로딩 불변). `rehype-highlight`·`highlight.js` 제거. Shadow DOM 이라 색은 `unsafeCSS` 로 토큰을 넣는다. jsdom 에선 테스트 setup 이 `CodeBlock` 을 대체물로 목 처리(실제 렌더는 Storybook·브라우저).
 
 ## 다음 1수
 

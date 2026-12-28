@@ -25,12 +25,25 @@ describe('MarkdownView 렌더링', () => {
     expect(screen.getAllByRole('columnheader')).toHaveLength(2)
   })
 
-  it('코드 블록에 language-/hljs- 클래스가 남고 토큰이 하이라이트된다', () => {
+  it('코드 블록은 언어와 원문을 CodeBlock(Pierre)에 넘기고, 받는 동안은 평범한 pre 로 보인다', async () => {
     const c = html('```ts\nconst a = 1\n```')
-    const code = c.querySelector('pre code')!
-    expect(code.className).toMatch(/language-ts/)
-    expect(code.className).toMatch(/hljs/)
-    expect(c.querySelector('pre code span[class^="hljs-"]')).not.toBeNull()
+    expect(c.querySelector('pre code')?.textContent).toBe('const a = 1\n') // 지연 로딩 전
+    const block = await screen.findByTestId('code-block')
+    expect(block).toHaveAttribute('data-lang', 'ts')
+    expect(block).toHaveTextContent('const a = 1')
+  })
+
+  it('언어 표시가 없는 코드 블록은 lang 없이 넘긴다', async () => {
+    html('```\n$ run\narr[1]\n```')
+    const block = await screen.findByTestId('code-block')
+    expect(block).not.toHaveAttribute('data-lang')
+    expect(block).toHaveTextContent('arr[1]')
+  })
+
+  it('인라인 코드는 CodeBlock 을 쓰지 않는다', () => {
+    html('문장 `a[1]` 입니다')
+    expect(screen.queryByTestId('code-block')).not.toBeInTheDocument()
+    expect(screen.getByText('a[1]').tagName).toBe('CODE')
   })
 
   it('외부 링크는 새 탭 + noopener noreferrer, 내부 앵커는 그대로', () => {

@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+/* AskWiki 디자인 토큰 — 값의 출처: .tasks/design/mockup-screens.md (목업 CSS 추출, 다크 단일 테마) */
+@theme static {
+  --color-canvas: #19191b;
+  --color-surface: #222225;
+  --color-surface-raised: #242427;
+  --color-surface-hover: #2c2c31;
+  --color-line: #3a3a40;
+  --color-line-strong: #4a4a51;
+  --color-line-soft: rgba(255, 255, 255, 0.08);
+
+  --color-fg: #ededee;
+  --color-fg-soft: #c8c8cc;
+  --color-fg-muted: #a2a2a8;
+  --color-fg-disabled: #6f6f76;
+
+  --color-accent: #b4e45a;
+  --color-accent-soft: #2c3322;
+  --color-accent-line: #66783f;
+  --color-brand-fg: #a8d5b3;
+  /* accent 버튼은 채움 없는 테두리형(2026-11-27 결정): accent-soft 면 + accent-line 테두리 + accent 글자 */
+  --color-accent-soft-hover: #343d28;
+  --color-accent-soft-pressed: #252b1d;
+
+  --color-danger: #ffb4ab;
+  --color-danger-hover: #ffc6bf;
+  --color-danger-pressed: #e69e95;
+  --color-danger-soft: rgba(255, 180, 171, 0.15);
+
+  /* 의미 색 — 상태 표시(배지 등)에만 쓴다. -soft 는 15% 투명 면 */
+  --color-info: #57c1ff;
+  --color-info-soft: rgba(87, 193, 255, 0.15);
+  --color-success: #59d499;
+  --color-success-soft: rgba(89, 212, 153, 0.15);
+  --color-warning: #ffc533;
+  --color-warning-soft: rgba(255, 197, 51, 0.15);
+  --color-focus: #c8c8cc;
+
+  --color-avatar-1: #6b7688;
+  --color-avatar-2: #aac8bd;
+  --color-avatar-3: #bab4d4;
+  --color-avatar-4: #d6c0a6;
+  --color-avatar-5: #d3b2bf;
+  --color-avatar-6: #a8c6fa;
+
+  /* Document Graph 패널·글자 (그래프 점 색은 components/graph/graphPalette.ts) */
+  --color-graph-panel: #17161f;
+  --color-graph-border: #36363b;
+  --color-graph-legend: #c9c6d6;
+  --color-graph-title: #edebf3;
+  --color-graph-title-dim: #9c99aa;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+
+  --font-sans: 'Noto Sans KR', sans-serif;
+  --font-logo: 'Outfit', sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --text-hero: 40px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}

@@ -42,7 +42,7 @@ export function Conversation({ turns }: { turns: Turn[] }) {
           </ChatBubble>
         </div>
       ))}
-      <div ref={end} />
+      <div ref={end} className="scroll-mb-60" />
     </div>
   )
 }

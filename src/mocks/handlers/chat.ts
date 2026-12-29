@@ -29,6 +29,12 @@ export function pickChatResponse(question: string) {
       ],
     })
   }
+  if (question.includes('콜론출처')) {
+    return ok({
+      answer: '락은 공유 락과 배타 락이 있습니다 [5].\n\n참고 문서\n[5]: 락 개요\n[6]: 이 번호는 출처에 없습니다',
+      sources: [{ number: 5, title: '락 개요', link: `${origin}/articles/5` }],
+    })
+  }
   if (question.includes('짝없음')) {
     return ok({
       answer: '이 내용은 문서에 있습니다 [2]. 다만 이 번호는 출처에 없습니다 [9]. 코드의 `arr[1]` 은 그대로 둡니다.\n\n```js\nconst x = arr[2]\n```',

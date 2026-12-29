@@ -1,6 +1,8 @@
 import type { ChatSource } from '@/types'
 
-const GROUP = /\[(\d+(?:\s*,\s*\d+)*)\](?![(:])/g
+// `[2](url)` 와 링크 정의 `[2]: https://…`·`[2]: <…>`·`[2]: /경로` 는 건드리지 않는다.
+// `[5]: 제목` 처럼 출처 목록 모양의 `:` 는 링크로 바꾼다
+const GROUP = /\[(\d+(?:\s*,\s*\d+)*)\](?!\(|:[ \t]*(?:<|https?:\/\/|\/|#))/g
 const FENCE = /^ {0,3}(`{3,}|~{3,})/
 const INDENTED = /^(?: {4}|\t)/
 const INLINE_CODE = /(`+)(?:(?!\1)[\s\S])+?\1/g
@@ -27,7 +29,7 @@ function linkText(text: string, byNumber: Map<number, ChatSource>, hrefOf: (s: C
  * - 번호는 받은 그대로 쓴다(1부터 다시 매기지 않는다)
  * - `sources` 에 없는 번호는 글자 그대로 둔다
  * - 코드 블록(``` · ~~~ · 들여쓰기)과 인라인 코드 안은 바꾸지 않는다
- * - `[2](url)`·`[2]: url` 처럼 이미 링크인 것은 건드리지 않는다
+ * - `[2](url)`·`[2]: https://…` 처럼 이미 링크(정의)인 것은 건드리지 않는다
  * `hrefOf` 로 링크 대상을 바꿀 수 있다(기본: 출처의 `link`). http(s) 가 아닌 링크는 연결하지 않는다.
  */
 export function linkCitations(answer: string, sources: ChatSource[], hrefOf: (s: ChatSource) => string = (s) => s.link): string {

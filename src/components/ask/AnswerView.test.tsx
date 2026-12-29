@@ -28,6 +28,14 @@ describe('AnswerView', () => {
     expect(screen.getAllByRole('link', { name: /\[2\]/ })).toHaveLength(1) // 출처 목록의 것만
   })
 
+  it('[5]: 제목 처럼 콜론이 붙은 번호도 링크가 된다', () => {
+    render(<AnswerView answer={'근거입니다 [5].\n\n[5]: 행 잠금 정리'} sources={[{ number: 5, title: '행 잠금 정리', link }]} />)
+    const cites = screen.getAllByRole('link', { name: '[5]' })
+    expect(cites).toHaveLength(2) // 본문 `[5]` + 콜론 형태 `[5]:`
+    cites.forEach((a) => expect(a).toHaveAttribute('href', link))
+    expect(screen.getAllByRole('link', { name: /\[5\]/ })).toHaveLength(3) // + 출처 목록
+  })
+
   it('raw HTML 은 렌더하지 않는다', () => {
     const { container } = render(<AnswerView answer={'<script>alert(1)</script><b>x</b>'} sources={[]} />)
     expect(container.querySelector('script')).toBeNull()

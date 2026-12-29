@@ -46,6 +46,18 @@ describe('linkCitations', () => {
     expect(linkCitations('[1](http://a) [1]: http://a', [src(1)])).toBe('[1](http://a) [1]: http://a')
   })
 
+  it('[5]: 제목 처럼 출처 목록 모양의 콜론 앞 번호도 잇는다', () => {
+    expect(linkCitations('[2]: 행 잠금 정리', [src(2)])).toBe(`${link(2)}: 행 잠금 정리`)
+    expect(linkCitations('- [2]: 행 잠금 정리\n- [3] : 격리 수준', [src(2), src(3)])).toBe(`- ${link(2)}: 행 잠금 정리\n- ${link(3)} : 격리 수준`)
+    expect(linkCitations('**[2]**: 제목', [src(2)])).toBe(`**${link(2)}**: 제목`)
+  })
+
+  it('링크 정의 [2]: https://… · <…> · /경로 는 건드리지 않는다', () => {
+    expect(linkCitations('[2]: https://a.com', [src(2)])).toBe('[2]: https://a.com')
+    expect(linkCitations('[2]: <https://a.com>', [src(2)])).toBe('[2]: <https://a.com>')
+    expect(linkCitations('[2]: /articles/2', [src(2)])).toBe('[2]: /articles/2')
+  })
+
   it('http(s) 가 아닌 링크는 연결하지 않는다', () => {
     expect(linkCitations('x [1]', [{ number: 1, title: 't', link: 'javascript:alert(1)' }])).toBe('x \\[1\\]')
   })

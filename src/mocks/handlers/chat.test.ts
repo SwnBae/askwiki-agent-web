@@ -25,6 +25,12 @@ describe('chat 목 핸들러', () => {
     expect(r.sources.some((s) => s.number === 9)).toBe(false)
   })
 
+  it('콜론 출처: 답변에 `[5]:` 줄이 있고 sources 는 5번 하나', async () => {
+    const r = await askQuestion({ question: '콜론출처' })
+    expect(r.answer).toContain('[5]: 락 개요')
+    expect(r.sources.map((s) => s.number)).toEqual([5])
+  })
+
   it.each([
     ['연결오류', 'AGENT-9001'],
     ['검색오류', 'AGENT-9002'],
